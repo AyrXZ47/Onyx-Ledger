@@ -1,5 +1,5 @@
 <script lang="ts">
-  import init, { init_system } from 'onyx-core';
+  import init, { init_system, create_workspace } from 'onyx-core';
   import wasmBase64 from 'onyx-core/onyx_core_bg.wasm';
   import { slide } from 'svelte/transition';
 
@@ -34,9 +34,10 @@
 
   function createWorkspace(type: string, tierLabel: string) {
     if (!isCoreReady) return;
-    const ws = { id: crypto.randomUUID(), name: `New ${type} Workspace`, type, tier: tierLabel };
-    workspaces = [...workspaces, ws];
-    justCreatedId = ws.id;
+    const name = `New ${type} Workspace`;
+    const id = create_workspace(name, type);
+    workspaces = [...workspaces, { id, name, type, tier: tierLabel }];
+    justCreatedId = id;
   }
 
   function openWorkspace(id: string) {

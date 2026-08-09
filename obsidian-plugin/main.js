@@ -5837,6 +5837,26 @@ function passStringToWasm0(arg, malloc, realloc) {
 function init_system() {
   wasm.init_system();
 }
+function create_workspace(name, ws_type) {
+  let deferred3_0;
+  let deferred3_1;
+  try {
+    const retptr = wasm.__wbindgen_add_to_stack_pointer(-16);
+    const ptr0 = passStringToWasm0(name, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    const len0 = WASM_VECTOR_LEN;
+    const ptr1 = passStringToWasm0(ws_type, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+    const len1 = WASM_VECTOR_LEN;
+    wasm.create_workspace(retptr, ptr0, len0, ptr1, len1);
+    var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
+    var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
+    deferred3_0 = r0;
+    deferred3_1 = r1;
+    return getStringFromWasm0(r0, r1);
+  } finally {
+    wasm.__wbindgen_add_to_stack_pointer(16);
+    wasm.__wbindgen_free(deferred3_0, deferred3_1, 1);
+  }
+}
 function getObject(idx) {
   return heap[idx];
 }
@@ -6365,14 +6385,10 @@ function App($$anchor, $$props) {
   }
   function createWorkspace(type, tierLabel) {
     if (!get2(isCoreReady)) return;
-    const ws = {
-      id: crypto.randomUUID(),
-      name: `New ${type} Workspace`,
-      type,
-      tier: tierLabel
-    };
-    set(workspaces, [...get2(workspaces), ws], true);
-    set(justCreatedId, ws.id, true);
+    const name = `New ${type} Workspace`;
+    const id = create_workspace(name, type);
+    set(workspaces, [...get2(workspaces), { id, name, type, tier: tierLabel }], true);
+    set(justCreatedId, id, true);
   }
   function openWorkspace(id) {
     console.log("Opening workspace:", id);
