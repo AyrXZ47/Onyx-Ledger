@@ -91,7 +91,7 @@ Luego en Obsidian: **Ajustes → Community plugins** → activa *community plugi
 │   └── pkg/            # Generado por wasm-pack (NO editar a mano)
 ├── obsidian-plugin/    # Plugin Obsidian (Svelte 5 + TS + esbuild)
 │   └── src/            # main.ts, OnyxView.ts, App.svelte
-├── src/                # Prototipo/área de pruebas (usa APIs obsoletas en español)
+├── src/                # Vacío (reservado; mantenido con .gitkeep)
 ├── hardware/ kicad/    # Diseños de hardware (CERN-OHL-P v2)
 └── docs/               # Documentación y media (CC BY 4.0)
 ```
@@ -107,7 +107,7 @@ Cada cambio en `src-rust/src/lib.rs` requiere repetir `wasm-pack build src-rust/
 - [x] Plugin que carga e inicializa el módulo WASM
 - [ ] Persistencia local (SQLite o archivos estructurados)
 - [ ] Lectura/escritura de datos desde el entorno WASM
-- [ ] Interfaz completa (componentes web estándar)
+- [x] Interfaz completa (componentes web estándar)
 - [ ] Lógica de presupuesto de base cero (ZBB) en el núcleo
 
 **Fase 2 — App standalone**

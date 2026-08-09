@@ -47,9 +47,9 @@ The plugin depends on `onyx-core` via `"onyx-core": "link:../src-rust/pkg"` — 
 
 - **WASM loading**: esbuild loads `.wasm` as base64; the Svelte app decodes it at runtime (`Uint8Array.from(atob(...))`).
 - **Obsidian API** (`obsidian` module) is marked `external` in esbuild — never bundled, provided by plugin host.
-- **`obsidian-plugin/main.js`** must land at plugin root (esbuild `outfile: 'main.js'`). **`styles.css`** must land at plugin root too — esbuild emits `main.css` or `dist/main.css`, the build script renames it to `styles.css`.
+- **`obsidian-plugin/main.js`** must land at plugin root (esbuild `outfile: 'main.js'`). **`styles.css`** is a hand-maintained file tracked at plugin root — esbuild does **not** generate it (no CSS bundle/rename step); Obsidian loads it alongside `main.js`.
 - **Svelte 5 runes** active (`$state`, `$effect`). Do not use Svelte 4 `let` reactivity or `on:click` — use `onclick` with `{() => ...}`.
-- **Spanish/English split**: Rust WASM exports are English (`init_system`, `create_workspace`, `validate_and_add_transaction`). The root `src/App.svelte` uses stale Spanish names (`inicializar_motor`) — do not use as reference for WASM API calls.
+- **Spanish/English split**: Rust WASM exports are English (`init_system`, `create_workspace`, `validate_and_add_transaction`). `src/` is empty (placeholder, `.gitkeep`) — do not use as reference for WASM API calls.
 - Thread-local state (`RefCell<Option<Workspace>>`) in Rust — single-workspace in-memory, not persisted yet.
 
 ## Conventions
