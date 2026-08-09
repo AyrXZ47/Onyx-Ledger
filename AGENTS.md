@@ -30,7 +30,11 @@ Not lazy about: understanding the problem first, input validation, error handlin
 
 ```bash
 # Rust core → WASM + npm package (outputs to src-rust/pkg/)
-wasm-pack build src-rust/
+# NOTE: --target web is REQUIRED — App.svelte imports the wasm as base64 and
+# calls init({ module_or_path }), an API only the "web"/"bundler" targets of
+# wasm-bindgen ≤0.2.93 export. Default bundler target in newer wasm-bindgen
+# emits auto-start ESM glue with no init() and breaks the build.
+wasm-pack build src-rust/ --target web
 
 # Obsidian plugin
 pnpm --dir obsidian-plugin run build   # production
