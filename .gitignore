@@ -65,3 +65,6 @@ fp-info-cache
 **/node_modules/
 obsidian-plugin/dist/
 graphify-out/
+
+# --- Repo root symlink a nota personal fuera del repo ---
+/Onyx Ledger.md
